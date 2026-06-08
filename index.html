@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Barber Shop Duck</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon"><images class="jpg"><img src="images.jpg" ></images></span>
+    <span class="logo-text">DUCK</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#reservar">Reservar</a></li>
+    <li><a href="#horario">Horario</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+  </ul>
+  <div class="nav-auth">
+    <button class="btn-login" onclick="openUserModal()">Mi Cuenta</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()">&#9776;</button>
+</nav>
+
+ <div><img src="images.jpg" alt="Exelente Calidad"></div>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="inicio">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Santa Elena · Cerrito · Valle del Cauca</p>
+    <h1 class="hero-title">BARBER SHOP<br><span>DUCK</span></h1>
+    <p class="hero-sub">Estilo. Precisión. Carácter.</p>
+    <a href="#reservar" class="btn-primary">Reservar Turno</a>
+  </div>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<!-- ========== SERVICIOS ========== -->
+<section class="section" id="servicios">
+  <div class="container">
+    <h2 class="section-title">Nuestros Servicios</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✂</div>
+        <h3>Peluquiada</h3>
+        <p>Corte profesional adaptado a tu estilo y personalidad.</p>
+        <div class="service-price">$15.000 COP</div>
+      </div>
+      <div class="service-card featured">
+        <div class="service-badge">Popular</div>
+        <div class="service-icon">🪒</div>
+        <h3>Peluquiada + Barba & Cejas</h3>
+        <p>El combo completo. Corte, arreglo de barba y definición de cejas.</p>
+        <div class="service-price">$17.000 COP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALERÍA ========== -->
+<section class="section dark" id="galeria">
+  <div class="container">
+    <h2 class="section-title light">Galería</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span>✂</span>
+          <p>Foto 1</p>
+        </div>
+      </div>
+      <div class="gallery-item tall">
+        <div class="gallery-placeholder">
+          <span>✂</span>
+          <p>Foto 2</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span>✂</span>
+          <p>Foto 3</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span>✂</span>
+          <p>Foto 4</p>
+        </div>
+      </div>
+      <div class="gallery-item tall">
+        <div class="gallery-placeholder">
+          <span>✂</span>
+          <p>Foto 5</p>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <span>✂</span>
+          <p>Foto 6</p>
+        </div>
+      </div>
+    </div>
+    <p class="gallery-note">📸 Reemplaza las fotos agregando imágenes reales en la carpeta <code>img/</code></p>
+  </div>
+</section>
+
+<!-- ========== RESERVAS ========== -->
+<section class="section" id="reservar">
+  <div class="container">
+    <h2 class="section-title">Reservar Turno</h2>
+    <p class="section-sub">Selecciona el servicio, fecha y hora disponible</p>
+    <div class="booking-wrapper">
+
+      <!-- Paso 1: Datos del cliente -->
+      <div class="booking-step" id="step1">
+        <h3>1. Tus datos</h3>
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input type="text" id="clientName" placeholder="Tu nombre"/>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp (opcional)</label>
+          <input type="tel" id="clientPhone" placeholder="+57 300 000 0000"/>
+        </div>
+        <div class="form-group">
+          <label>Servicio</label>
+          <select id="serviceSelect">
+            <option value="peluquiada">Peluquiada — $15.000</option>
+            <option value="combo">Peluquiada + Barba & Cejas — $17.000</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="goToStep2()">Siguiente →</button>
+      </div>
+
+      <!-- Paso 2: Selección de fecha y hora -->
+      <div class="booking-step hidden" id="step2">
+        <h3>2. Elige fecha y hora</h3>
+        <div class="calendar-wrapper">
+          <div class="cal-header">
+            <button onclick="prevMonth()">‹</button>
+            <span id="calMonthYear"></span>
+            <button onclick="nextMonth()">›</button>
+          </div>
+          <div class="cal-days-header">
+            <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div id="timeSlotsSection" class="hidden">
+          <h4 id="selectedDateLabel"></h4>
+          <div class="time-slots" id="timeSlots"></div>
+        </div>
+
+        <div class="booking-nav">
+          <button class="btn-outline" onclick="goToStep1()">← Atrás</button>
+          <button class="btn-primary" id="confirmBtn" onclick="confirmBooking()" disabled>Confirmar Reserva</button>
+        </div>
+      </div>
+
+      <!-- Paso 3: Confirmación -->
+      <div class="booking-step hidden" id="step3">
+        <div class="confirm-box">
+          <div class="confirm-icon">✓</div>
+          <h3>¡Reserva Confirmada!</h3>
+          <div id="confirmDetails"></div>
+          <p class="confirm-whatsapp">📲 Se enviará notificación al barbero por WhatsApp</p>
+          <button class="btn-primary" onclick="newBooking()">Hacer otra reserva</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== HORARIO ========== -->
+<section class="section dark" id="horario">
+  <div class="container">
+    <h2 class="section-title light">Horario de Atención</h2>
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <div class="schedule-icon">🗓</div>
+        <h3>Lunes a Viernes</h3>
+        <div class="schedule-time">
+          <span class="time-block">7:00 AM — 11:00 AM</span>
+          <span class="time-separator">y</span>
+          <span class="time-block">7:00 PM — 9:00 PM</span>
+        </div>
+      </div>
+      <div class="schedule-card highlight">
+        <div class="schedule-icon">🎉</div>
+        <h3>Fines de Semana & Festivos</h3>
+        <div class="schedule-time">
+          <span class="time-block full">Todo el día</span>
+        </div>
+      </div>
+    </div>
+    <div class="status-banner" id="statusBanner"></div>
+  </div>
+</section>
+
+<!-- ========== UBICACIÓN ========== -->
+<section class="section" id="ubicacion">
+  <div class="container">
+    <h2 class="section-title">Encuéntranos</h2>
+    <div class="location-wrapper">
+      <div class="location-info">
+        <div class="loc-item">
+          <span class="loc-icon">📍</span>
+          <div>
+            <strong>Dirección</strong>
+            <p>Santa Elena, Cerrito, Valle del Cauca<br><em id="direccionTexto">— Dirección exacta próximamente —</em></p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <span class="loc-icon">📞</span>
+          <div>
+            <strong>WhatsApp</strong>
+            <p><a href="https://wa.me/573189306234" target="_blank">+57 318 930 6234</a></p>
+          </div>
+        </div>
+        <div class="loc-item">
+          <span class="loc-icon">✂</span>
+          <div>
+            <strong>Barbero</strong>
+            <p>Barber Shop Duck</p>
+          </div>
+        </div>
+        <a href="https://wa.me/573189306234" target="_blank" class="btn-whatsapp">
+          💬 Escríbenos por WhatsApp
+        </a>
+      </div>
+      <div class="map-placeholder">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3978.5!2d-76.27!3d3.93!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sCerrito%2C%20Valle%20del%20Cauca!5e0!3m2!1ses!2sco!4v1"
+          width="100%" height="300" style="border:0; border-radius:12px;"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-logo">✂ BARBER SHOP DUCK</div>
+    <p>Santa Elena · Cerrito · Valle del Cauca</p>
+    <p>+57 318 930 6234</p>
+    <p class="footer-copy">© 2025 Barber Shop Duck. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- ========== MODAL USUARIO ========== -->
+<div class="modal-overlay hidden" id="userModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeUserModal()">✕</button>
+    <div id="modalContent">
+      <div class="modal-tabs">
+        <button class="tab active" onclick="showTab('clientTab')">Soy Cliente</button>
+        <button class="tab" onclick="showTab('adminTab')">Admin</button>
+      </div>
+
+      <!-- Tab Cliente -->
+      <div id="clientTab" class="tab-content">
+        <h3>Acceso de Cliente</h3>
+        <p class="modal-info">Ingresa tu nombre para ver tus reservas</p>
+        <div class="form-group">
+          <label>Tu nombre</label>
+          <input type="text" id="clientLoginName" placeholder="Ej: Juan Pérez"/>
+        </div>
+        <button class="btn-primary full" onclick="loginClient()">Entrar sin contraseña</button>
+      </div>
+
+      <!-- Tab Admin -->
+      <div id="adminTab" class="tab-content hidden">
+        <h3>Panel Administrador</h3>
+        <div class="form-group">
+          <label>Usuario</label>
+          <input type="text" id="adminUser" placeholder="admin"/>
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" id="adminPass" placeholder="••••••"/>
+        </div>
+        <button class="btn-primary full" onclick="loginAdmin()">Ingresar</button>
+      </div>
+    </div>
+
+    <!-- Panel admin logueado -->
+    <div id="adminPanel" class="hidden">
+      <h3>🛠 Panel Admin — Duck</h3>
+      <p class="modal-info">Reservas recibidas:</p>
+      <div id="adminBookingsList"></div>
+      <button class="btn-outline full" onclick="logoutAdmin()">Cerrar sesión</button>
+    </div>
+
+    <!-- Vista cliente logueado -->
+    <div id="clientPanel" class="hidden">
+      <h3>Mis Reservas</h3>
+      <div id="clientBookingsList"></div>
+      <button class="btn-outline full" onclick="logoutClient()">Salir</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
